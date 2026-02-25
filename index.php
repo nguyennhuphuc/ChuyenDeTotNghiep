@@ -39,7 +39,7 @@ if (file_exists($controllerFile)) {
     }
 } else {
     // Controller không tồn tại → trang 404
-    echo "<h1>404 - Controller không tồn tại: $controllerName</h1>";
+    //echo "<h1>404 - Controller không tồn tại: $controllerName</h1>";
 }
 
 // index.php (hoặc file route chính)
@@ -49,6 +49,18 @@ $controller = new NewsController();
 
 // Route đơn giản ví dụ
 if ($_SERVER['REQUEST_URI'] == '/DanhMucTinTuc' || $_SERVER['REQUEST_URI'] == '/view/news/DanhMucTinTuc.php') {
+    $controller->index();
+} else {
+    // Các route khác...
+}
+
+// index.php (hoặc file route chính)
+require_once __DIR__ . '/controllers/ContactController.php';
+
+$controller = new ContactController();
+
+// Route ví dụ cho trang Liên Hệ
+if (strpos($_SERVER['REQUEST_URI'], '/LienHe') !== false || $_SERVER['REQUEST_URI'] == '/view/LienHe.php') {
     $controller->index();
 } else {
     // Các route khác...
